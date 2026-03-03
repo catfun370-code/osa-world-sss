@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSA World</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<!-- ════════════════════════════
+     AUTH SCREEN
+════════════════════════════ -->
+<div id="authScreen">
+  <div class="auth-bg"></div>
+  <div class="auth-lines"></div>
+  <div class="auth-box">
+    <div class="auth-logo-wrap">
+      <img class="auth-logo-img" src="./assets/logo.jpg" alt="OSA">
+      <div class="auth-brand">OSA <em>WORLD</em></div>
+      <div class="auth-tagline">تواصل · شارك · ابتكر</div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="showTab('login')">تسجيل الدخول</button>
+        <button class="auth-tab" onclick="showTab('register')">إنشاء حساب</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="tab-login">
+        <div class="auth-error" id="login-error">البريد أو كلمة المرور غير صحيحة</div>
+        <div class="auth-field">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="l-email" placeholder="example@email.com" autocomplete="email">
+        </div>
+        <div class="auth-field">
+          <label>كلمة المرور</label>
+          <input type="password" id="l-pass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <button class="auth-submit" onclick="doLogin()">دخول</button>
+        <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--gray)">
+          نسيت كلمة المرور؟ <span style="color:var(--red);cursor:pointer" onclick="toast('📧 تم إرسال رابط الاسترداد')">استعادة</span>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="tab-register" style="display:none">
+        <div class="auth-error" id="reg-error">يرجى ملء جميع الحقول</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="auth-field">
+            <label>الاسم الأول</label>
+            <input type="text" id="r-fname" placeholder="محمد">
+          </div>
+          <div class="auth-field">
+            <label>اسم العائلة</label>
+            <input type="text" id="r-lname" placeholder="الأحمد">
+          </div>
+        </div>
+        <div class="auth-field">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="r-email" placeholder="example@email.com">
+        </div>
+        <div class="auth-field">
+          <label>كلمة المرور</label>
+          <input type="password" id="r-pass" placeholder="8 أحرف على الأقل" onkeydown="if(event.key==='Enter')doRegister()">
+        </div>
+        <button class="auth-submit" onclick="doRegister()">إنشاء الحساب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     MAIN APP
+════════════════════════════ -->
+<div id="app">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="nav-logo" href="#" onclick="go('feed')">
+    <img src="./assets/logo.jpg" alt="OSA">
+    <span class="nav-brand">OSA <em>WORLD</em></span>
+  </a>
+  <div class="nav-search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="بحث...">
+  </div>
+  <div class="nav-center">
+    <button class="ntab active" id="nt-feed" onclick="go('feed')" title="الرئيسية">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    </button>
+    <button class="ntab" id="nt-watch" onclick="go('watch')" title="فيديوهات">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23,7 16,12 23,17 23,7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+    </button>
+    <button class="ntab" id="nt-groups" onclick="go('groups')" title="مجموعات">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </button>
+    <button class="ntab" id="nt-market" onclick="go('market')" title="السوق">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </button>
+  </div>
+  <div class="nav-right">
+    <button class="nav-icon-btn" onclick="toggleNotif()" title="الإشعارات">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="nbadge" id="nbadge">5</span>
+    </button>
+    <button class="nav-icon-btn" onclick="toggleMsg()" title="الرسائل">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="nbadge" id="mbadge">3</span>
+    </button>
+    <div class="nav-avatar-btn" id="navAv" onclick="go('profile')"></div>
+  </div>
+</nav>
+
+<!-- NOTIF PANEL -->
+<div id="notifPanel">
+  <div class="nhdr">الإشعارات <a onclick="markAllRead()">تحديد الكل مقروء</a></div>
+  <div class="nitem unread" id="nreq1">
+    <div class="nav2"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face" alt=""><span class="nico" style="background:#3b82f6">👤</span></div>
+    <div style="flex:1">
+      <div class="ntxt"><strong>أحمد السالم</strong> أرسل لك طلب صداقة</div>
+      <div class="nreqbtns">
+        <button class="nrbtn-a" onclick="acceptReq('nreq1')">قبول</button>
+        <button class="nrbtn-d" onclick="declineReq('nreq1')">رفض</button>
+      </div>
+      <div class="ntime">منذ 5 دقائق</div>
+    </div>
+    <div class="nudot"></div>
+  </div>
+  <div class="nitem unread">
+    <div class="nav2"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop&crop=face" alt=""><span class="nico" style="background:#cc1a1a">❤️</span></div>
+    <div>
+      <div class="ntxt"><strong>ليلى العمري</strong> أعجبها منشورك</div>
+      <div class="ntime">منذ 12 دقيقة</div>
+    </div>
+    <div class="nudot"></div>
+  </div>
+  <div class="nitem unread">
+    <div class="nav2"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=60&h=60&fit=crop&crop=face" alt=""><span class="nico" style="background:#16a34a">💬</span></div>
+    <div>
+      <div class="ntxt"><strong>فهد الحربي</strong> علّق: "ممتاز جداً!"</div>
+      <div class="ntime">منذ 28 دقيقة</div>
+    </div>
+    <div class="nudot"></div>
+  </div>
+  <div class="nitem">
+    <div class="nav2"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=60&h=60&fit=crop&crop=face" alt=""><span class="nico" style="background:#d97706">🔖</span></div>
+    <div>
+      <div class="ntxt"><strong>ياسر المطيري</strong> وسّمك في منشور</div>
+      <div class="ntime">منذ ساعة</div>
+    </div>
+  </div>
+  <div class="nitem">
+    <div class="nav2"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&h=60&fit=crop&crop=face" alt=""><span class="nico" style="background:#7c3aed">📅</span></div>
+    <div>
+      <div class="ntxt"><strong>منى الشهري</strong> دعتك لفعالية</div>
+      <div class="ntime">منذ 3 ساعات</div>
+    </div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+<!-- LEFT SIDEBAR -->
+<aside class="sidebar-l" id="sidebarL">
+  <!-- user card injected by JS -->
+  <div id="userCardSlot"></div>
+  <div class="sdiv"></div>
+  <button class="slink active" id="sl-feed" onclick="go('feed')"><span class="si"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></span><span>الرئيسية</span></button>
+  <button class="slink" id="sl-profile" onclick="go('profile')"><span class="si"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>ملفي الشخصي</span></button>
+  <button class="slink" id="sl-friends" onclick="go('friends')"><span class="si"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>الأصدقاء</span></button>
+  <button class="slink" id="sl-groups" onclick="go('groups')"><span class="si"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span><span>المجموعات</span></button>
+  <button class="slink" id="sl-market" onclick="go('market')"><span class="si"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span>السوق</span></button>
+  <button class="slink" id="sl-watch" onclick="go('watch')"><span class="si"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23,7 16,12 23,17 23,7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span><span>الفيديوهات</span></button>
+  <div class="sdiv"></div>
+  <button class="slink" id="sl-settings" onclick="go('settings')"><span class="si"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span>الإعدادات</span></button>
+  <button class="slink" onclick="doLogout()" style="color:var(--red)"><span class="si" style="color:var(--red)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span><span>تسجيل الخروج</span></button>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- ── FEED ── -->
+  <div class="section active" id="sec-feed">
+    <!-- Stories -->
+    <div class="stories">
+      <div class="story-add" onclick="toast('📸 إضافة قصة جديدة')">
+        <div class="plus">+</div><span>قصتك</span>
+      </div>
+      <div class="story-item" onclick="openStory(0)">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=350&fit=crop&crop=face" alt="">
+        <div class="sov"></div>
+        <div class="story-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt=""></div>
+        <div class="story-uname">أحمد</div>
+      </div>
+      <div class="story-item" onclick="openStory(1)">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=350&fit=crop&crop=face" alt="">
+        <div class="sov"></div>
+        <div class="story-av"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop&crop=face" alt=""></div>
+        <div class="story-uname">ليلى</div>
+      </div>
+      <div class="story-item" onclick="openStory(2)">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=350&fit=crop&crop=face" alt="">
+        <div class="sov"></div>
+        <div class="story-av"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=50&h=50&fit=crop&crop=face" alt=""></div>
+        <div class="story-uname">فهد</div>
+      </div>
+      <div class="story-item" onclick="openStory(3)">
+        <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=200&h=350&fit=crop&crop=face" alt="">
+        <div class="sov"></div>
+        <div class="story-av"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=50&h=50&fit=crop&crop=face" alt=""></div>
+        <div class="story-uname">ياسر</div>
+      </div>
+      <div class="story-item" onclick="openStory(4)">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=350&fit=crop&crop=face" alt="">
+        <div class="sov"></div>
+        <div class="story-av"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face" alt=""></div>
+        <div class="story-uname">منى</div>
+      </div>
+    </div>
+
+    <!-- Create Post -->
+    <div class="create-post">
+      <div class="cp-row">
+        <div class="cp-av" id="cpAv"></div>
+        <div class="cp-fake" onclick="openModal()">ماذا يدور في ذهنك؟</div>
+      </div>
+      <div class="cp-btns">
+        <button class="cpbtn" onclick="openModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cc1a1a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+          صورة/فيديو
+        </button>
+        <button class="cpbtn" onclick="openModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          شعور
+        </button>
+        <button class="cpbtn" onclick="openModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          تسجيل مكان
+        </button>
+      </div>
+    </div>
+
+    <!-- Posts -->
+    <div id="posts">
+      <!-- Post 1 -->
+      <div class="post">
+        <div class="ph">
+          <div class="pav"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt=""></div>
+          <div style="flex:1">
+            <div class="pname">أحمد السالم</div>
+            <div class="pmeta">منذ ساعتين <span>·</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+          </div>
+          <button class="pmenu">···</button>
+        </div>
+        <div class="ptxt">الصبر مفتاح الفرج ✨ كل شيء له وقته، فقط لا تتوقف عن السعي نحو أهدافك.</div>
+        <img class="pimg" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=380&fit=crop" alt="">
+        <div class="pstats">
+          <div class="pstats-l" onclick="toast('❤️ 1,847 إعجاب')">
+            <span style="font-size:14px">❤️🔥😍</span>&nbsp;<span>1,847</span>
+          </div>
+          <div class="pstats-r" onclick="toggleCom(this)">312 تعليق · 94 مشاركة</div>
+        </div>
+        <div class="pacts">
+          <button class="pact" onclick="toggleLike(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            إعجاب
+            <div class="rpick">
+              <button class="rbtn" onclick="react(event,this,'❤️')">❤️</button>
+              <button class="rbtn" onclick="react(event,this,'😍')">😍</button>
+              <button class="rbtn" onclick="react(event,this,'😂')">😂</button>
+              <button class="rbtn" onclick="react(event,this,'😮')">😮</button>
+              <button class="rbtn" onclick="react(event,this,'🔥')">🔥</button>
+              <button class="rbtn" onclick="react(event,this,'👏')">👏</button>
+            </div>
+          </button>
+          <button class="pact" onclick="toggleCom(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            تعليق
+          </button>
+          <button class="pact" onclick="toast('↗️ تم مشاركة المنشور')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            مشاركة
+          </button>
+        </div>
+        <div class="coms">
+          <div class="cinput-row">
+            <div class="cav" id="comAv1"></div>
+            <input class="cinput" placeholder="اكتب تعليقاً..." onkeydown="addCom(event,this)">
+          </div>
+          <div class="clist">
+            <div class="citem">
+              <div class="cav"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop&crop=face" alt=""></div>
+              <div class="cbubble">
+                <div class="cauthor">ليلى العمري</div>
+                <div class="ctext">كلام جميل جداً 💙 نحتاج دائماً لمثل هذه الكلمات</div>
+                <div class="cacts"><span class="cact">إعجاب</span><span class="cact">رد</span><span style="color:var(--gray2)">منذ ساعة</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post 2 -->
+      <div class="post">
+        <div class="ph">
+          <div class="pav"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt=""></div>
+          <div style="flex:1">
+            <div class="pname">ليلى العمري</div>
+            <div class="pmeta">منذ 3 ساعات <span>·</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+          </div>
+          <button class="pmenu">···</button>
+        </div>
+        <div class="ptxt">لقطات من رحلتي الأخيرة 📸 الطبيعة أجمل معلمة على الإطلاق</div>
+        <div class="pimg-grid">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=400&h=260&fit=crop" alt="">
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=400&h=260&fit=crop" alt="">
+        </div>
+        <div class="pstats">
+          <div class="pstats-l" onclick="toast('❤️ 924 إعجاب')"><span style="font-size:14px">😍❤️</span>&nbsp;<span>924</span></div>
+          <div class="pstats-r" onclick="toggleCom(this)">178 تعليق</div>
+        </div>
+        <div class="pacts">
+          <button class="pact" onclick="toggleLike(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            إعجاب
+            <div class="rpick">
+              <button class="rbtn" onclick="react(event,this,'❤️')">❤️</button>
+              <button class="rbtn" onclick="react(event,this,'😍')">😍</button>
+              <button class="rbtn" onclick="react(event,this,'😂')">😂</button>
+              <button class="rbtn" onclick="react(event,this,'😮')">😮</button>
+              <button class="rbtn" onclick="react(event,this,'🔥')">🔥</button>
+              <button class="rbtn" onclick="react(event,this,'👏')">👏</button>
+            </div>
+          </button>
+          <button class="pact" onclick="toggleCom(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            تعليق
+          </button>
+          <button class="pact" onclick="toast('↗️ تم مشاركة المنشور')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            مشاركة
+          </button>
+        </div>
+        <div class="coms">
+          <div class="cinput-row">
+            <div class="cav" id="comAv2"></div>
+            <input class="cinput" placeholder="اكتب تعليقاً..." onkeydown="addCom(event,this)">
+          </div>
+          <div class="clist"></div>
+        </div>
+      </div>
+
+      <!-- Post 3 -->
+      <div class="post">
+        <div class="ph">
+          <div class="pav"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt=""></div>
+          <div style="flex:1">
+            <div class="pname">فهد الحربي</div>
+            <div class="pmeta">منذ 6 ساعات <span>·</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+          </div>
+          <button class="pmenu">···</button>
+        </div>
+        <div class="ptxt">من لا يواكب التكنولوجيا اليوم، سيُواجه مشكلة كبيرة غداً. الاستثمار في التعلم هو أفضل استثمار 💡</div>
+        <img class="pimg" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=360&fit=crop" alt="">
+        <div class="pstats">
+          <div class="pstats-l" onclick="toast('👏 2,341 إعجاب')"><span style="font-size:14px">💡👏❤️</span>&nbsp;<span>2,341</span></div>
+          <div class="pstats-r" onclick="toggleCom(this)">445 تعليق · 210 مشاركة</div>
+        </div>
+        <div class="pacts">
+          <button class="pact" onclick="toggleLike(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            إعجاب
+            <div class="rpick">
+              <button class="rbtn" onclick="react(event,this,'❤️')">❤️</button>
+              <button class="rbtn" onclick="react(event,this,'😍')">😍</button>
+              <button class="rbtn" onclick="react(event,this,'😂')">😂</button>
+              <button class="rbtn" onclick="react(event,this,'😮')">😮</button>
+              <button class="rbtn" onclick="react(event,this,'🔥')">🔥</button>
+              <button class="rbtn" onclick="react(event,this,'👏')">👏</button>
+            </div>
+          </button>
+          <button class="pact" onclick="toggleCom(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1 2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            تعليق
+          </button>
+          <button class="pact" onclick="toast('↗️ تم مشاركة المنشور')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            مشاركة
+          </button>
+        </div>
+        <div class="coms">
+          <div class="cinput-row">
+            <div class="cav" id="comAv3"></div>
+            <input class="cinput" placeholder="اكتب تعليقاً..." onkeydown="addCom(event,this)">
+          </div>
+          <div class="clist"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PROFILE ── -->
+  <div class="section" id="sec-profile">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px">
+      <div class="pcover">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=280&fit=crop" alt="">
+        <button class="pcover-btn" onclick="toast('🖼️ تغيير صورة الغلاف')">تعديل الغلاف</button>
+      </div>
+      <div class="pinfo-card">
+        <div class="pinfo-top">
+          <div class="p-main-av" id="profAvBig"></div>
+          <div class="p-actions">
+            <button class="p-btn p-btn-primary" onclick="toast('✅ تم حفظ التعديلات')">تعديل الملف</button>
+            <button class="p-btn p-btn-sec" onclick="toast('📸 إضافة قصة')">+ قصة</button>
+          </div>
+        </div>
+        <div class="pname-big" id="profName"></div>
+        <div class="pbio" id="profBio">مرحباً بالجميع في عالم OSA 🌍</div>
+        <div class="pmeta-row">
+          <span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            المملكة العربية السعودية
+          </span>
+          <span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            انضم في 2024
+          </span>
+        </div>
+        <div class="pstats-row">
+          <div class="pstat"><div class="pstat-n">142</div><div class="pstat-l">منشور</div></div>
+          <div class="pstat"><div class="pstat-n">1.8K</div><div class="pstat-l">صديق</div></div>
+          <div class="pstat"><div class="pstat-n">4.2K</div><div class="pstat-l">متابع</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Profile photos -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px">
+      <div class="whead">الصور <a onclick="toast('🖼️ عرض جميع الصور')">عرض الكل</a></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:8px;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=180&h=120&fit=crop" style="width:100%;height:100px;object-fit:cover;cursor:pointer" onclick="toast('🖼️ صورة')">
+        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=180&h=120&fit=crop" style="width:100%;height:100px;object-fit:cover;cursor:pointer" onclick="toast('🖼️ صورة')">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=180&h=120&fit=crop" style="width:100%;height:100px;object-fit:cover;cursor:pointer" onclick="toast('🖼️ صورة')">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=180&h=120&fit=crop" style="width:100%;height:100px;object-fit:cover;cursor:pointer" onclick="toast('🖼️ صورة')">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=180&h=120&fit=crop" style="width:100%;height:100px;object-fit:cover;cursor:pointer" onclick="toast('🖼️ صورة')">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=180&h=120&fit=crop" style="width:100%;height:100px;object-fit:cover;cursor:pointer" onclick="toast('🖼️ صورة')">
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FRIENDS ── -->
+  <div class="section" id="sec-friends">
+    <div class="section-title">طلبات الصداقة</div>
+    <div class="grid2" style="margin-bottom:24px" id="freqGrid">
+      <div class="fcard" id="fr1">
+        <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100&h=100&fit=crop&crop=face" alt="">
+        <div class="fcard-name">ياسر المطيري</div>
+        <div class="fcard-mut">8 أصدقاء مشتركين</div>
+        <div class="fcard-btns">
+          <button class="fbtn-a" onclick="acceptFr('fr1')">قبول</button>
+          <button class="fbtn-d" onclick="declineFr('fr1')">رفض</button>
+        </div>
+      </div>
+      <div class="fcard" id="fr2">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="">
+        <div class="fcard-name">منى الشهري</div>
+        <div class="fcard-mut">14 صديق مشترك</div>
+        <div class="fcard-btns">
+          <button class="fbtn-a" onclick="acceptFr('fr2')">قبول</button>
+          <button class="fbtn-d" onclick="declineFr('fr2')">رفض</button>
+        </div>
+      </div>
+    </div>
+    <div class="section-title">أشخاص قد تعرفهم</div>
+    <div class="grid2">
+      <div class="fcard">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="">
+        <div class="fcard-name">أحمد السالم</div>
+        <div class="fcard-mut">12 صديق مشترك</div>
+        <div class="fcard-btns"><button class="fbtn-a" onclick="addFr(this)" style="flex:1">+ إضافة</button></div>
+      </div>
+      <div class="fcard">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="">
+        <div class="fcard-name">ليلى العمري</div>
+        <div class="fcard-mut">5 أصدقاء مشتركين</div>
+        <div class="fcard-btns"><button class="fbtn-a" onclick="addFr(this)" style="flex:1">+ إضافة</button></div>
+      </div>
+      <div class="fcard">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" alt="">
+        <div class="fcard-name">فهد الحربي</div>
+        <div class="fcard-mut">21 صديق مشترك</div>
+        <div class="fcard-btns"><button class="fbtn-a" onclick="addFr(this)" style="flex:1">+ إضافة</button></div>
+      </div>
+      <div class="fcard">
+        <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100&h=100&fit=crop&crop=face" alt="">
+        <div class="fcard-name">ياسر المطيري</div>
+        <div class="fcard-mut">3 أصدقاء مشتركين</div>
+        <div class="fcard-btns"><button class="fbtn-a" onclick="addFr(this)" style="flex:1">+ إضافة</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── GROUPS ── -->
+  <div class="section" id="sec-groups">
+    <div class="section-title">المجموعات المقترحة</div>
+    <div class="grid2">
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=350&h=150&fit=crop" alt=""><div class="gcinfo"><div class="gcname">المطورون العرب</div><div class="gcmeta">🔒 خاصة · 24.5K عضو</div><button class="gjoin" onclick="toast('✅ انضممت للمجموعة')">انضمام</button></div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=350&h=150&fit=crop" alt=""><div class="gcinfo"><div class="gcname">مصورو السعودية</div><div class="gcmeta">🌍 عامة · 89K عضو</div><button class="gjoin" onclick="toast('✅ انضممت للمجموعة')">انضمام</button></div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=350&h=150&fit=crop" alt=""><div class="gcinfo"><div class="gcname">عشاق السيارات</div><div class="gcmeta">🌍 عامة · 145K عضو</div><button class="gjoin" onclick="toast('✅ انضممت للمجموعة')">انضمام</button></div></div>
+      <div class="gcard"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=350&h=150&fit=crop" alt=""><div class="gcinfo"><div class="gcname">وصفات المطبخ العربي</div><div class="gcmeta">🔒 خاصة · 62K عضو</div><button class="gjoin" onclick="toast('✅ انضممت للمجموعة')">انضمام</button></div></div>
+    </div>
+  </div>
+
+  <!-- ── MARKET ── -->
+  <div class="section" id="sec-market">
+    <div class="section-title">السوق</div>
+    <div class="grid2">
+      <div class="mcard" onclick="toast('🛒 عرض المنتج')"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=320&h=200&fit=crop" alt=""><div class="mcinfo"><div class="mcprice">850 ر.س</div><div class="mctitle">ساعة يد كلاسيكية</div><div class="mcloc">📍 الرياض</div></div></div>
+      <div class="mcard" onclick="toast('🛒 عرض المنتج')"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=320&h=200&fit=crop" alt=""><div class="mcinfo"><div class="mcprice">1,200 ر.س</div><div class="mctitle">لابتوب مستعمل</div><div class="mcloc">📍 جدة</div></div></div>
+      <div class="mcard" onclick="toast('🛒 عرض المنتج')"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=320&h=200&fit=crop" alt=""><div class="mcinfo"><div class="mcprice">3,500 ر.س</div><div class="mctitle">أريكة مودرن</div><div class="mcloc">📍 الدمام</div></div></div>
+      <div class="mcard" onclick="toast('🛒 عرض المنتج')"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=320&h=200&fit=crop" alt=""><div class="mcinfo"><div class="mcprice">450 ر.س</div><div class="mctitle">كاميرا سوني</div><div class="mcloc">📍 مكة المكرمة</div></div></div>
+    </div>
+  </div>
+
+  <!-- ── WATCH ── -->
+  <div class="section" id="sec-watch">
+    <div class="section-title">الفيديوهات</div>
+    <div class="grid2">
+      <div class="vcard" onclick="toast('▶️ تشغيل الفيديو')"><div class="vthumb"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=320&h=190&fit=crop" alt=""><div class="vplay"><div class="vplay-btn">▶</div></div><div class="vlive">مباشر</div></div><div class="vinfo"><div class="vtitle">تصوير الطبيعة في السعودية</div><div class="vviews">1.2M مشاهدة</div></div></div>
+      <div class="vcard" onclick="toast('▶️ تشغيل الفيديو')"><div class="vthumb"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=320&h=190&fit=crop" alt=""><div class="vplay"><div class="vplay-btn">▶</div></div></div><div class="vinfo"><div class="vtitle">تعلم البرمجة في 10 دقائق</div><div class="vviews">845K مشاهدة</div></div></div>
+      <div class="vcard" onclick="toast('▶️ تشغيل الفيديو')"><div class="vthumb"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=320&h=190&fit=crop" alt=""><div class="vplay"><div class="vplay-btn">▶</div></div></div><div class="vinfo"><div class="vtitle">سباق السيارات الكلاسيكية</div><div class="vviews">2.1M مشاهدة</div></div></div>
+      <div class="vcard" onclick="toast('▶️ تشغيل الفيديو')"><div class="vthumb"><img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=320&h=190&fit=crop" alt=""><div class="vplay"><div class="vplay-btn">▶</div></div></div><div class="vinfo"><div class="vtitle">أفضل 5 كاميرات 2025</div><div class="vviews">320K مشاهدة</div></div></div>
+    </div>
+  </div>
+
+  <!-- ── SETTINGS ── -->
+  <div class="section" id="sec-settings">
+    <div class="section-title">الإعدادات</div>
+    <div class="settings-grid">
+      <div class="stabs">
+        <button class="stab active" onclick="setSTab(this,'st-account')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          الحساب
+        </button>
+        <button class="stab" onclick="setSTab(this,'st-privacy')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          الخصوصية
+        </button>
+        <button class="stab" onclick="setSTab(this,'st-notif')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          الإشعارات
+        </button>
+        <button class="stab" onclick="setSTab(this,'st-appear')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          المظهر
+        </button>
+        <button class="stab" onclick="setSTab(this,'st-security')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          الأمان
+        </button>
+        <button class="stab" onclick="setSTab(this,'st-danger')" style="color:#cc1a1a">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          منطقة الخطر
+        </button>
+      </div>
+      <div>
+        <!-- Account -->
+        <div class="spanel active" id="st-account">
+          <div class="spanel-card">
+            <div class="spanel-title">معلومات الحساب</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div class="sfield"><label>الاسم الأول</label><input type="text" id="sFirstName" value=""></div>
+              <div class="sfield"><label>اسم العائلة</label><input type="text" id="sLastName" value=""></div>
+            </div>
+            <div class="sfield"><label>البريد الإلكتروني</label><input type="email" id="sEmail" value=""></div>
+            <div class="sfield"><label>السيرة الذاتية</label><textarea id="sBio">مرحباً بالجميع في عالم OSA 🌍</textarea></div>
+            <div class="sfield"><label>الموقع</label><input type="text" value="المملكة العربية السعودية"></div>
+            <button class="ssave" onclick="saveAccount()">حفظ التغييرات</button>
+          </div>
+        </div>
+        <!-- Privacy -->
+        <div class="spanel" id="st-privacy">
+          <div class="spanel-card">
+            <div class="spanel-title">إعدادات الخصوصية</div>
+            <div class="stoggle"><div class="stoggle-info"><div class="stoggle-label">من يرى منشوراتك</div><div class="stoggle-desc">الأصدقاء فقط</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="stoggle"><div class="stoggle-info"><div class="stoggle-label">طلبات الصداقة</div><div class="stoggle-desc">السماح للجميع</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="stoggle"><div class="stoggle-info"><div class="stoggle-label">إخفاء قائمة الأصدقاء</div><div class="stoggle-desc">لا يراها إلا أنت</div></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+            <div class="stoggle"><div class="stoggle-info"><div class="stoggle-label">وضع عدم الرؤية</div><div class="stoggle-desc">لا يظهر أنك متصل</div></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+          </div>
+        </div>
+        <!-- Notifications -->
+        <div class="spanel" id="st-notif">
+          <div class="spanel-card">
+            <div class="spanel-title">تفضيلات الإشعارات</div>
+            <div class="stoggle"><div class="stoggle-info"><div class="stoggle-label">إشعارات الإعجابات</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="stoggle"><div class="stoggle-info"><div class="stoggle-label">إشعارات التعليقات</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="stoggle"><div class="stoggle-info"><div class="stoggle-label">إشعارات طلبات الصداقة</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="stoggle"><div class="stoggle-info"><div class="stoggle-label">إشعارات الرسائل</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="stoggle"><div class="stoggle-info"><div class="stoggle-label">الإشعارات الصوتية</div></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+          </div>
+        </div>
+        <!-- Appearance -->
+        <div class="spanel" id="st-appear">
+          <div class="spanel-card">
+            <div class="spanel-title">المظهر</div>
+            <div class="sfield"><label>اللغة</label><select><option selected>العربية</option><option>English</option><option>Français</option></select></div>
+            <div class="stoggle"><div class="stoggle-info"><div class="stoggle-label">الوضع الداكن</div><div class="stoggle-desc">مفعّل حالياً</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+            <div class="stoggle"><div class="stoggle-info"><div class="stoggle-label">تشغيل الفيديو تلقائياً</div></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+          </div>
+        </div>
+        <!-- Security -->
+        <div class="spanel" id="st-security">
+          <div class="spanel-card">
+            <div class="spanel-title">تغيير كلمة المرور</div>
+            <div class="sfield"><label>كلمة المرور الحالية</label><input type="password" placeholder="••••••••"></div>
+            <div class="sfield"><label>كلمة المرور الجديدة</label><input type="password" placeholder="8 أحرف على الأقل"></div>
+            <div class="sfield"><label>تأكيد كلمة المرور</label><input type="password" placeholder="أعد الكتابة"></div>
+            <button class="ssave" onclick="toast('🔒 تم تحديث كلمة المرور')">تحديث</button>
+          </div>
+          <div class="spanel-card">
+            <div class="spanel-title">المصادقة الثنائية</div>
+            <div class="stoggle"><div class="stoggle-info"><div class="stoggle-label">تفعيل المصادقة الثنائية</div><div class="stoggle-desc">حماية إضافية لحسابك</div></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+          </div>
+        </div>
+        <!-- Danger -->
+        <div class="spanel" id="st-danger">
+          <div class="spanel-card sdanger">
+            <div class="spanel-title" style="color:#cc1a1a">منطقة الخطر</div>
+            <div style="margin-bottom:16px">
+              <div style="font-size:13px;font-weight:600;margin-bottom:4px">تعطيل الحساب مؤقتاً</div>
+              <div style="font-size:12px;color:var(--gray);margin-bottom:10px">يمكنك إعادة تفعيل حسابك في أي وقت</div>
+              <button class="sdanger-btn" onclick="toast('⚠️ تم إرسال طلب التعطيل')">تعطيل الحساب</button>
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:4px">حذف الحساب نهائياً</div>
+              <div style="font-size:12px;color:var(--gray);margin-bottom:10px">لا يمكن التراجع عن هذا الإجراء</div>
+              <button class="sdanger-btn" onclick="confirmDelete()">حذف الحساب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- RIGHT SIDEBAR -->
+<aside class="sidebar-r">
+  <div class="widget">
+    <div class="whead">متصل الآن <a onclick="toast('👥 عرض الكل')">عرض الكل</a></div>
+    <div class="fonline" onclick="openChat('أحمد السالم','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face')"><div class="fav"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt=""><div class="odot"></div></div><div class="fname">أحمد السالم</div></div>
+    <div class="fonline" onclick="openChat('ليلى العمري','https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop&crop=face')"><div class="fav"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop&crop=face" alt=""><div class="odot"></div></div><div class="fname">ليلى العمري</div></div>
+    <div class="fonline" onclick="openChat('فهد الحربي','https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=50&h=50&fit=crop&crop=face')"><div class="fav"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=50&h=50&fit=crop&crop=face" alt=""><div class="odot"></div></div><div class="fname">فهد الحربي</div></div>
+    <div class="fonline" onclick="openChat('ياسر المطيري','https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=50&h=50&fit=crop&crop=face')"><div class="fav"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=50&h=50&fit=crop&crop=face" alt=""><div class="odot"></div></div><div class="fname">ياسر المطيري</div></div>
+    <div class="fonline" onclick="openChat('منى الشهري','https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face')"><div class="fav"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face" alt=""><div class="odot"></div></div><div class="fname">منى الشهري</div></div>
+  </div>
+  <div class="widget">
+    <div class="whead">مقترحون <a onclick="go('friends')">عرض الكل</a></div>
+    <div class="sugg"><div class="sav"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><div class="sinfo"><div class="sname">أحمد السالم</div><div class="smut">12 مشتركين</div></div><button class="addbtn" onclick="addFr(this)">إضافة</button></div>
+    <div class="sugg"><div class="sav"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=50&h=50&fit=crop&crop=face" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><div class="sinfo"><div class="sname">ياسر المطيري</div><div class="smut">8 مشتركين</div></div><button class="addbtn" onclick="addFr(this)">إضافة</button></div>
+    <div class="sugg"><div class="sav"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><div class="sinfo"><div class="sname">منى الشهري</div><div class="smut">14 مشتركين</div></div><button class="addbtn" onclick="addFr(this)">إضافة</button></div>
+  </div>
+</aside>
+</div><!-- /layout -->
+
+<!-- POST MODAL -->
+<div class="overlay" id="postOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="mhead"><span class="mtitle">إنشاء منشور</span><button class="mclose" onclick="closeModal()">✕</button></div>
+    <div class="mbod">
+      <div class="mauthor">
+        <div class="mauthor-av" id="modalAv"></div>
+        <div class="mauthor-sel"><div id="modalName" style="font-size:14px;font-weight:700;margin-bottom:3px"></div><select><option>🌍 عام</option><option>👥 الأصدقاء</option><option>🔒 أنا فقط</option></select></div>
+      </div>
+      <textarea class="mtext" id="mtext" placeholder="ماذا يدور في ذهنك؟" oninput="document.getElementById('mpub').disabled=!this.value.trim()"></textarea>
+      <div class="mattach"><span style="font-size:13px;font-weight:600;color:var(--text2)">أضف للمنشور</span><div class="mattach-btns"><button class="matbtn" onclick="toast('🖼️ اختر ملف')">🖼️</button><button class="matbtn" onclick="toast('😊 المشاعر')">😊</button><button class="matbtn" onclick="toast('📍 الموقع')">📍</button><button class="matbtn" onclick="toast('🏷️ التوسيم')">🏷️</button></div></div>
+    </div>
+    <div class="mfoot"><button class="mpub" id="mpub" disabled onclick="publishPost()">نشر</button></div>
+  </div>
+</div>
+
+<!-- STORY VIEWER -->
+<div id="storyViewer">
+  <button onclick="closeStory()" style="position:absolute;top:18px;right:18px;background:none;border:none;color:white;font-size:26px;cursor:pointer;z-index:10;opacity:0.8">✕</button>
+  <div class="sv-card">
+    <div class="sv-prog" id="svProg"></div>
+    <img id="svImg" src="" alt="">
+    <div class="sv-ov"></div>
+    <div class="sv-info">
+      <div class="sv-uav" id="svAv"></div>
+      <div><div class="sv-uname" id="svName"></div><div class="sv-time">منذ لحظات</div></div>
+      <button class="sv-close" onclick="closeStory()">✕</button>
+    </div>
+    <div class="sv-nav">
+      <button class="sv-nav-btn" onclick="prevStory()">‹</button>
+      <button class="sv-nav-btn" onclick="nextStory()">›</button>
+    </div>
+    <div class="sv-reply">
+      <input placeholder="رد على القصة...">
+      <button class="sv-send" onclick="toast('✅ تم الإرسال')">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- MSG PANEL -->
+<div id="msgPanel">
+  <div class="mhdr">
+    <div class="mhdr-av" id="mhdrAv"></div>
+    <div><div class="mhdr-name" id="mhdrName"></div><div class="mhdr-status">متصل الآن</div></div>
+    <button class="mclosebtn" onclick="document.getElementById('msgPanel').classList.remove('open')">✕</button>
+  </div>
+  <div class="mbody" id="mbody"></div>
+  <div class="minput-row">
+    <input class="minput" id="minput" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="msend" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+</div><!-- /app -->
+
+<script src="./js/app.js"></script>
+</body>
+</html>
